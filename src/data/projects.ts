@@ -9,32 +9,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: '笔记工具 LocalNote',
-    summary:
-      '本地优先的 Markdown 笔记应用，数据存在浏览器 IndexedDB 与本地文件夹，支持双向链接和全文检索。',
-    stack: ['TypeScript', 'Svelte', 'IndexedDB'],
+    name: '项目交接卡 Taskover-hub',
+    summary: '构建项目，多平台多设备的分布，通过项目交接卡管理项目。',
+    stack: [],
     status: '进行中',
     featured: true,
   },
   {
-    name: '静态站点脚手架',
-    summary:
-      '一套 Astro + Nginx 的极简部署模板，一条命令完成构建、上传和回滚，用在自己的几个小站上。',
-    stack: ['Astro', 'Shell', 'Nginx'],
-    status: '维护中',
+    name: '视频工作台 · video-audio-workbench',
+    summary: '一套 新歌曲 mv自动构建工作台。',
+    stack: ['Python'],
+    status: '进行中',
     featured: true,
   },
   {
-    name: '读书笔记检索',
-    summary:
-      '把散落在各处的读书笔记汇总成可检索的索引，按主题聚合并生成年度回顾。',
-    stack: ['Python', 'SQLite', 'FastAPI'],
+    name: '个人网站编辑工作台',
+    summary: '简单快捷编辑个人网站内容并同步更新GitHub与网站。',
+    stack: ['Python'],
     status: '已上线',
-  },
-  {
-    name: '早年的博客主题',
-    summary: '第一次自己写 CSS 的产物，保留下来当作纪念，已不再维护。',
-    stack: ['HTML', 'CSS'],
-    status: '归档',
+    featured: true,
   },
 ];
