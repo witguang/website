@@ -32,6 +32,9 @@ npm run studio    # http://127.0.0.1:4322
 
 它是 `studio/` 下的零依赖本地工具，只监听 `127.0.0.1`，不进构建产物。详细说明见 [MAINTENANCE.md](MAINTENANCE.md) 第 0 节。
 
+换设备、或者想在手机上改，用网页版：<https://witguang.github.io/content-studio/>
+（GitHub Pages，读内容走 Contents API，写是一次提交，需要只授权本站仓库的 fine-grained token）。
+
 ## 我要改哪里
 
 | 想改的东西 | 改这个文件 |
