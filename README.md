@@ -15,10 +15,28 @@ npm run build     # 产物输出到 dist/
 npm run preview   # 本地预览构建产物
 ```
 
+## 内容工作台
+
+不想手改 Markdown 的时候用这个本地网页：
+
+```bash
+npm run studio    # http://127.0.0.1:4322
+```
+
+- **文章 / 想法**：表单改 frontmatter，正文用 Markdown；新建、改名、删除（删除先进回收站，可还原）
+- **项目**：在页面上直接编辑 `src/data/projects.ts`
+- **总览**：未提交改动、最近提交、本地 / 上次构建 / 线上三个版本对照
+- **构建检查**：跑一次构建，输出直接显示；成功后 `127.0.0.1:4323` 就是构建产物，可以点着看
+- **发布**：填提交信息，执行 `git add -A` → `commit` → `push`
+- **体检**：死链、放太久的草稿、日期不一致、没有映射的标签
+
+它是 `studio/` 下的零依赖本地工具，只监听 `127.0.0.1`，不进构建产物。详细说明见 [MAINTENANCE.md](MAINTENANCE.md) 第 0 节。
+
 ## 我要改哪里
 
 | 想改的东西 | 改这个文件 |
 | --- | --- |
+| 用网页增删改内容 | `npm run studio`（见上） |
 | 名字、简介、邮箱、社交链接、导航 | `src/site.config.ts` |
 | 写新文章 | `src/content/blog/` 下新建 `.md` |
 | 写一条想法 | `src/content/notes/` 下新建 `.md` |

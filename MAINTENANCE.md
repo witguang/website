@@ -3,10 +3,40 @@
 这个站是纯静态的：**内容是 Markdown 文件，没有数据库，没有后台**。所以「维护」只有三件事——改文件、跑构建、传上去。
 
 ```bash
-npm run dev                              # 本地预览 http://localhost:4321
-npm run build                            # 产出 dist/
-.\deploy\deploy.ps1 -Server root@你的IP -Path /var/www/witguang   # 上传
+npm run dev        # 本地预览 http://localhost:4321
+npm run build      # 产出 dist/
+npm run studio     # 内容工作台 http://127.0.0.1:4322（增删改内容走这个）
 ```
+
+上传不用手动做：`git push` 之后 GitHub Actions 自动构建并让服务器拉取，见第 10 节。
+
+---
+
+## 0. 内容工作台（日常推荐）
+
+```bash
+npm run studio     # http://127.0.0.1:4322
+```
+
+一个本地网页，只监听 `127.0.0.1`，不部署、不改动别的东西：
+
+| 页面 | 能干什么 |
+| --- | --- |
+| 总览 | 未提交改动、最近提交、本地 / 上次构建 / 线上三者的版本对照；内容体检 |
+| 文章 / 想法 | 表单改 frontmatter + Markdown 正文；新建、改名、删除（进回收站，可还原） |
+| 项目 | 直接编辑 `src/data/projects.ts`，保存出来的格式和原文一致 |
+| 回收站 | 删掉的内容都在这里，一键还原 |
+
+右上角三个动作：
+
+- **构建检查**：跑 `npm run build`，输出直接显示；成功后 `http://127.0.0.1:4323` 就是构建产物，可以点着看
+- **发布**：填提交信息 → `git add -A` → `commit` → `push`，等价于手打命令
+- **检查线上**：读 `/version.json`，对比线上和本地是不是同一版
+
+它只写这几个位置：`src/content/blog/`、`src/content/notes/`、`src/data/projects.ts`、`dist/`、`.studio-trash/`（回收站，已在 `.gitignore` 里）。
+保存时按 schema 校验，构建再兜一层；端口被占用就换：`$env:STUDIO_PORT=4400; npm run studio`。
+
+> 工作台只是把下面这些手改流程包了一层，出问题照样可以回到「改文件 → `git push`」。
 
 ---
 
@@ -14,6 +44,7 @@ npm run build                            # 产出 dist/
 
 | 我想改…… | 改这个文件 | 说明 |
 | --- | --- | --- |
+| 用网页增删改内容 | `npm run studio` | 见第 0 节 |
 | 写一篇新文章 | `src/content/blog/<slug>.md` | 新建文件即可，文件名就是网址 |
 | 改文章标题 / 日期 / 标签 | 同一个 `.md` 顶部 frontmatter | 改完重跑构建 |
 | 删一篇文章 | 删掉那个 `.md` | 同时清理不再引用的图片 |
