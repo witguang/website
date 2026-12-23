@@ -9,7 +9,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: '项目交接卡 Handover-hub',
+    name: '项目交接卡 · Handover-hub',
     summary: '构建项目，多平台多设备的分布，通过项目交接卡管理项目。',
     stack: [],
     status: '进行中',
