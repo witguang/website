@@ -23,7 +23,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    name: '个人网站编辑工作台',
+    name: '个人网站编辑工作台 · content-studio',
     summary: '简单快捷编辑个人网站内容并同步更新GitHub与网站。',
     stack: ['Python'],
     status: '已上线',
