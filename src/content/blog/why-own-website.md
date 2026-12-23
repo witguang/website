@@ -13,7 +13,7 @@ draft: false
 
 1. 本地电脑下载安装一个agent，如deepseek harness、workbuddy、豆包等等。
 2. 注册一个cloudflare账户或GitHub。（GitHub可能需要科学上网）
-3. （非必需）注册一个免费域名，推荐 https://dashboard.digitalplat.org/，可以免费注册一个自己喜欢的二级域名。dpdns.org后缀域名感觉就不错，免费稳定。当然也可以在spaceship或者cloudflare买一个域名，cloudflare一个顶级域名.com域名也就10刀一年。
+3. （非必需）注册一个免费域名，推荐 [digitalplat](https://dashboard.digitalplat.org/)，可以免费注册一个自己喜欢的二级域名。dpdns.org后缀域名感觉就不错，免费稳定。当然也可以在spaceship或者cloudflare买一个域名，cloudflare一个顶级域名.com域名也就10刀一年。
 4. 与agent讨论，想要构建个人网站。关键词：个人网站，静态站，markdown文件，cloudflare账户，GitHub账户，域名（可选）。
 5. 讨论好后，让agent帮忙构建你的个人网站。
 6. 与agent讨论如何维护网站，编辑 删除 新增个人网站内容。
