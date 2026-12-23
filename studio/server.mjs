@@ -222,7 +222,15 @@ async function handleApi(req, res, url) {
     if (!message) throw new HttpError(400, '提交信息不能为空');
     if (message.length > 200) throw new HttpError(400, '提交信息太长了（上限 200 字）');
     const result = await git.publish(message, payload.push !== false);
-    return json(res, 200, result);
+    let hint = '';
+    if (!result.ok) {
+      if (/proxy/i.test(result.output)) {
+        hint = '代理配置指向了没在运行的端口。见 MAINTENANCE 10.1.1：要么设回去，要么 git config --unset http.proxy。';
+      } else if (/Could not connect|timed out|timeout/i.test(result.output)) {
+        hint = '网络抖动。隔几秒再点一次发布；本地提交已经成功，重试只会补上推送。';
+      }
+    }
+    return json(res, 200, { ...result, hint });
   }
 
   if (req.method === 'GET' && route === '/api/diff') {

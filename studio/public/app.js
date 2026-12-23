@@ -721,12 +721,15 @@ async function doPublish() {
   toast('提交中…', 'progress');
   try {
     const result = await api('/api/publish', { message, push });
-    showConsole(result.ok ? '发布完成' : '发布失败', result.output);
+    showConsole(
+      result.ok ? '发布完成' : '发布失败',
+      result.hint ? `${result.output}\n\n提示：${result.hint}` : result.output,
+    );
     S.state = await api('/api/state');
     render();
     if (result.nothingToCommit) toast('没有需要提交的改动');
     else if (result.ok) toast(push ? '已推送，等 Actions 构建' : '已提交到本地');
-    else toast('发布失败，看下面的输出', 'error');
+    else toast(result.hint || '发布失败，看下面的输出', 'error');
   } catch (error) {
     showConsole('发布失败', error.message);
     toast(error.message, 'error');

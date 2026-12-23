@@ -307,16 +307,25 @@ GitHub Actions 构建 ──→ 推到 gh-pages 分支
 
 > 仓库是公开的，意味着 `src/` 里的草稿也会被看到。要写不想公开的东西，文件名加 `_draft-` 前缀（已在 `.gitignore` 里）。
 
-### 10.1.1 本地推送需要走代理
+### 10.1.1 推送连不上 GitHub 时
 
-`git` 不读 Windows 的「Internet 选项」代理，直连 github.com 会超时。本仓库已经设好：
+本仓库**没有**设 `http.proxy`。之前配过一个 `127.0.0.1:10808`，代理软件关掉之后就变成了「`git push` 卡住 20 秒然后报 Could not connect」——配置残留比没配置更难查。
+
+按这个顺序判断：
 
 ```powershell
-git config http.proxy http://127.0.0.1:10808
-git config https.proxy http://127.0.0.1:10808
+git config --get http.proxy                     # 有没有残留
+Test-NetConnection github.com -Port 443         # TCP 通不通
+curl.exe -sS -o NUL -w "%{http_code}" https://github.com   # 200 就是通
 ```
 
-（代理端口换成你自己的；只影响这个仓库，不动全局配置。）
+| 情况 | 做法 |
+| --- | --- |
+| 代理开着、直连不通 | 设回去：`git config http.proxy http://127.0.0.1:10808`（https 同理） |
+| 代理没开、直连能通 | 清掉残留：`git config --unset http.proxy; git config --unset https.proxy` |
+| 两个都通/都不通 | 网络抖动，隔几秒重试；同一个 `git push` 常常第二次就过了 |
+
+只影响这个仓库，不动全局配置。工作台「发布」失败时会把 git 原话和一句提示一起显示出来。
 
 ### 10.2 前提：能免密登录
 
